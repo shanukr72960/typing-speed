@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpeedyKeys Enterprise - Multi-Stage Matrix</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <button id="theme-toggle" class="theme-btn" title="Toggle UI Theme">
+        <i class="fa-solid fa-moon"></i>
+    </button>
+
+    <div id="screen-reg" class="view-screen active">
+        <div class="glass-panel dynamic-card animate-fade">
+            <h2><i class="fa-solid fa-id-card-clip"></i> Stage 1: Candidate Registration</h2>
+            <p class="subtitle">Save the candidate's information into the permanent database</p>
+            
+            <form id="registration-form">
+                <div class="form-group">
+                    <label for="reg-name"><i class="fa-solid fa-user-gear"></i> Full Candidate Name</label>
+                    <input type="text" id="reg-name" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-server"><i class="fa-solid fa-server"></i> Target Validation Node Server</label>
+                    <select id="reg-server">
+                        <option value="US-East Alpha Engine">US-East Alpha Engine</option>
+                        <option value="EU-West Core Cluster">EU-West Core Cluster</option>
+                        <option value="APAC-South Secure Grid">APAC-South Secure Grid</option>
+                        <option value="Localhost Loopback Matrix">Localhost Loopback Matrix</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reg-lang"><i class="fa-solid fa-language"></i> Language Mode</label>
+                        <select id="reg-lang">
+                            <option value="english">English (Global)</option>
+                            <option value="hindi">Hindi (Transliterated)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-mode"><i class="fa-solid fa-gauge"></i> Difficulty Tier</label>
+                        <select id="reg-mode">
+                            <option value="easy">Easy</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="primary-btn">Start Practice <i class="fa-solid fa-arrow-right"></i></button>
+            </form>
+            <button id="go-to-ledger-from-reg" class="secondary-btn-outline" style="margin-top: 15px;">
+                <i class="fa-solid fa-database"></i> View Past Data 
+            </button>
+        </div>
+    </div>
+
+    <div id="screen-arena" class="view-screen">
+        <div class="container glass-panel">
+            <header>
+                <div class="header-left">
+                    <button class="icon-nav-btn back-btn-trigger" data-target="screen-reg">
+                        <i class="fa-solid fa-arrow-left"></i> Re-Register
+                    </button>
+                    <h1>Typing Zone</h1>
+                </div>
+                <div id="user-display" class="user-info">Active Candidate</div>
+            </header>
+
+            <div id="paragraph" class="paragraph-box"></div>
+            <textarea id="input" placeholder="Initiate target keystrokes here to fire up metrics..." disabled></textarea>
+
+            <div class="result-container">
+                <div class="stat-card">
+                    <span class="stat-label"><i class="fa-solid fa-hourglass-start"></i> Clock Left</span>
+                    <div><span id="time" class="stat-value">120</span><span class="unit">s</span></div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label"><i class="fa-solid fa-bolt"></i> Net Speed</span>
+                    <div><span id="wpm" class="stat-value">0</span><span class="unit"> WPM</span></div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label"><i class="fa-solid fa-circle-check"></i> Accuracy</span>
+                    <div><span id="accuracy" class="stat-value">100</span><span class="unit">%</span></div>
+                </div>
+                <div class="stat-card best-card">
+                    <span class="stat-label"><i class="fa-solid fa-server"></i> Local Best</span>
+                    <div><span id="best" class="stat-value">0</span><span class="unit"> WPM</span></div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="restart" class="control-btn"><i class="fa-solid fa-arrows-rotate"></i> Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="screen-cert" class="view-screen">
+        <div class="glass-panel text-center align-center-panel">
+            <div class="header-left" style="width:100%; justify-content:flex-start; margin-bottom: 20px;">
+                <button class="icon-nav-btn back-btn-trigger" data-target="screen-arena">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Arena
+                </button>
+            </div>
+            
+            <div id="printable-certificate" class="certificate-border">
+                <div class="cert-watermark">⚡</div>
+                <div class="cert-header">
+                    <h2>Performance Testing Environment</h2>Official Matrix Performance Verification Certification
+                    <p class="cert-subtitle"></p>
+                </div>
+                <div class="cert-body">
+                    <p class="cert-text">Official Performance Audit Certificate</p>
+                    <h1 id="cert-candidate-name" class="cert-name">John Doe</h1>
+                    <p class="cert-text">has successfully verified metrics evaluation standards on our platform terminal.</p>
+                    
+                    <div class="cert-data-grid">
+                        <div class="cert-data-box"><strong>Target Node Server:</strong> <span id="cert-server">N/A</span></div>
+                        <div class="cert-data-box"><strong>Core Language:</strong> <span id="cert-lang">N/A</span></div>
+                        <div class="cert-data-box"><strong>Mode Complexity:</strong> <span id="cert-mode">N/A</span></div>
+                        <div class="cert-data-box"><strong>Net Velocity:</strong> <span id="cert-wpm">0 WPM</span></div>
+                        <div class="cert-data-box"><strong>Precision Vector:</strong> <span id="cert-accuracy">100%</span></div>
+                        <div class="cert-data-box"><strong>Mistake Threshold:</strong> <span id="cert-errors">0 Chars</span></div>
+                    </div>
+                </div>
+                <div class="cert-footer">
+                    <div class="cert-sig">
+                        <div class="signature-line">SPEEDYKEYS TERMINAL ENGINE</div>
+                        <span class="sig-title">System Cryptographic Sign</span>
+                    </div>
+                    <div class="cert-sig">
+                        <div id="cert-date" class="signature-line">YYYY-MM-DD</div>
+                        <span class="sig-title">Verification Timestamp</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row" style="margin-top: 25px; width: 100%;">
+                <button id="download-pdf-btn" class="primary-btn unique-download-glow"><i class="fa-solid fa-file-pdf"></i> Download Official Document (PDF)</button>
+                <button id="go-to-ledger-btn" class="control-btn"><i class="fa-solid fa-database"></i> Database Master Logs <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="screen-ledger" class="view-screen">
+        <div class="glass-panel data-ledger-panel">
+            <header>
+                <div class="header-left">
+                    <button id="ledger-back-btn" class="icon-nav-btn">
+                        <i class="fa-solid fa-arrow-left"></i> Main Registration
+                    </button>
+                    <h2><i class="fa-solid fa-database"></i> Permanent Database Master Ledger</h2>
+                </div>
+                <button id="purge-ledger-btn" class="danger-btn-small"><i class="fa-solid fa-triangle-exclamation"></i> Factory Wipe Data</button>
+            </header>
+            <p class="subtitle" style="margin-bottom: 15px;">All candidate names and their typing scores are saved permanently and safely. They will never be deleted, even if you turn off the computer or restart the website.</p>
+            
+            <div class="table-scroll-container">
+                <table class="ledger-table">
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>Candidate Identifier Name</th>
+                            <th>Language</th>
+                            <th>Difficulty Mode</th>
+                            <th>High Net Score</th>
+                            <th>Precision Rate</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ledger-data-rows"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="db-toast" class="toast-notification"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
